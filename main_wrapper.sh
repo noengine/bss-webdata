@@ -35,9 +35,6 @@ done
 #while true
 #do
 
-# collect incoming data via email attachment
-/usr/bin/php imapfetch.php
-
 # only do if attachment presents itself
 if [ -f BSSDATA*.zip ]
 then
