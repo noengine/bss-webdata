@@ -40,4 +40,8 @@ jobs:
             max_allowed_packet      = 16M
         #user:
       - run: mysql -uroot -e 'SELECT version()'
+      - run: echo "Checking Python version..."
+      - run: python3 --version
+      - run: echo "Checking pip version..."
+      - run: pip --version
       - run: echo "🍏 This job's status is ${{ job.status }}."
