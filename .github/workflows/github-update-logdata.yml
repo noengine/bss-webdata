@@ -9,6 +9,7 @@ on:
     types: [update-logs-data]
 jobs:
   Update-Logs-Data:
+    environment: test
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
@@ -22,26 +23,28 @@ jobs:
       #   run: |
       #     ls ${{ github.workspace }}
       ### REF: https://github.com/marketplace/actions/actions-setup-mysql
-      - uses: shogo82148/actions-setup-mysql@v1
-        with:
-          mysql-version: "8.0"
-          auto-start: true
-          my-cnf: |
-            [mysqld]
-            bind-address            = 127.0.0.1
-            mysqlx-bind-address     = 127.0.0.1
-            key_buffer_size         = 16M
-            myisam-recover-options  = BACKUP
-            skip-log-bin
-            max_binlog_size   = 100M
-            [mysqldump]
-            quick
-            quote-names
-            max_allowed_packet      = 16M
-        #user:
-      - run: mysql -uroot -e 'SELECT version()'
-      - run: echo "Checking Python version..."
-      - run: python3 --version
-      - run: echo "Checking pip version..."
-      - run: pip --version
+      # - uses: shogo82148/actions-setup-mysql@v1
+      #   with:
+      #     mysql-version: "8.0"
+      #     auto-start: true
+      #     my-cnf: |
+      #       [mysqld]
+      #       bind-address            = 127.0.0.1
+      #       mysqlx-bind-address     = 127.0.0.1
+      #       key_buffer_size         = 16M
+      #       myisam-recover-options  = BACKUP
+      #       skip-log-bin
+      #       max_binlog_size   = 100M
+      #       [mysqldump]
+      #       quick
+      #       quote-names
+      #       max_allowed_packet      = 16M
+      #   #user:
+      # - run: mysql -uroot -e 'SELECT version()'
+      # - run: echo "Checking Python version..."
+      # - run: python3 --version
+      # - run: echo "Checking pip version..."
+      # - run: pip --version
+      - run: curl -v https://api.brevo.com/v3/
+      - run: ssh-keyscan beverley-soaring.org.au
       - run: echo "🍏 This job's status is ${{ job.status }}."
